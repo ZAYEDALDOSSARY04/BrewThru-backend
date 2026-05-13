@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: brewthru
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npx prisma migrate deploy && node dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false   # Set this in Render dashboard
+      - key: DIRECT_URL
+        sync: false   # Set this in Render dashboard (same value as DATABASE_URL for Supabase direct)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false   # Your Vercel owner dashboard URL
+      - key: ADMIN_URL
+        sync: false   # Your Vercel admin dashboard URL
